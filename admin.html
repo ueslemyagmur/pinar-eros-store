@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pınar &amp; Eros — Geliştirici Playtest Paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1b2838;
+    --nav: #171a21;
+    --card: #121c27;
+    --card-border: #2a475e;
+    --blue: #66c0f4;
+    --text: #c6d4df;
+    --muted: #8f98a0;
+    --green: #75b022;
+    --red: #d9534f;
+    --gold: #e3b25d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { color: #fff; }
+
+  /* Login Gate */
+  .gate-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at top, #253a50 0%, #171a21 75%);
+  }
+  .gate-card {
+    width: 400px;
+    max-width: 94vw;
+    background: #17222f;
+    border: 1px solid var(--card-border);
+    border-top: 3px solid var(--blue);
+    border-radius: 3px;
+    padding: 28px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.65);
+  }
+  .gate-card h1 { font-size: 19px; color: #fff; font-weight: 600; margin-bottom: 6px; }
+  .gate-card p { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .gate-card input {
+    width: 100%;
+    background: #101822;
+    border: 1px solid #2a475e;
+    color: #fff;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 2px;
+    outline: none;
+    margin-bottom: 12px;
+  }
+  .gate-card input:focus { border-color: var(--blue); }
+  .gate-error { color: #ff8e8e; font-size: 12px; margin-bottom: 10px; display: none; }
+
+  /* Header */
+  .topbar {
+    background: var(--nav);
+    border-bottom: 1px solid #2a3f5a;
+    padding: 14px 0;
+  }
+  .container {
+    width: 1120px;
+    max-width: 94%;
+    margin: 0 auto;
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    background: rgba(102, 192, 244, 0.16);
+    color: var(--blue);
+    border: 1px solid rgba(102, 192, 244, 0.4);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.6px;
+  }
+  .brand-title h1 { font-size: 18px; color: #fff; font-weight: 600; }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 2px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: filter 0.15s;
+  }
+  .btn:hover { filter: brightness(1.15); }
+  .btn-blue { background: rgba(102, 192, 244, 0.2); color: var(--blue); border: 1px solid rgba(102, 192, 244, 0.35); }
+  .btn-green { background: linear-gradient(90deg, #75b022, #588a1b); color: #e9f8ce; }
+  .btn-danger { background: rgba(217, 83, 79, 0.18); color: #ff9c9a; border: 1px solid rgba(217, 83, 79, 0.4); }
+
+  /* Mode Banner */
+  .status-bar {
+    margin: 20px 0 18px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    padding: 12px 16px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .dot.green { background: #66d96a; box-shadow: 0 0 8px #66d96a; }
+  .dot.amber { background: #f0ad4e; box-shadow: 0 0 8px #f0ad4e; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 3px;
+    padding: 14px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+  }
+  .kpi-val.blue { color: var(--blue); }
+  .kpi-val.gold { color: var(--gold); }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: #121c27;
+    border: 1px solid #2a475e;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 2px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: #2a475e;
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .search-input {
+    background: #101822;
+    border: 1px solid #2a475e;
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 2px;
+    width: 260px;
+    max-width: 100%;
+    outline: none;
+    font-size: 12.5px;
+  }
+  .search-input:focus { border-color: var(--blue); }
+
+  /* Response Cards */
+  .resp-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 3px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .resp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .resp-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .resp-name { font-size: 15px; font-weight: 600; color: #fff; }
+  .badge-rec {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .badge-rec.yes { background: rgba(27, 101, 147, 0.45); color: #66c0f4; border: 1px solid rgba(102, 192, 244, 0.35); }
+  .badge-rec.no { background: rgba(169, 68, 66, 0.35); color: #ff9c9a; border: 1px solid rgba(255, 142, 142, 0.35); }
+  .resp-meta { font-size: 11.5px; color: var(--muted); }
+
+  .resp-review-box {
+    background: rgba(0,0,0,0.25);
+    border-left: 3px solid var(--blue);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    color: #e2edf5;
+    font-size: 13px;
+  }
+  .metrics-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .metric-chip {
+    background: rgba(102, 192, 244, 0.1);
+    border: 1px solid rgba(102, 192, 244, 0.22);
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .metric-chip strong { color: var(--gold); }
+  .qa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .qa-box {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px 12px;
+    border-radius: 2px;
+  }
+  .qa-title {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .qa-text { font-size: 12.5px; color: #d8e2ea; }
+  .empty-state {
+    background: var(--card);
+    border: 1px dashed var(--card-border);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted);
+    border-radius: 3px;
+  }
+
+  @media (max-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .qa-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- PIN GATE -->
+  <div class="gate-wrap" id="pinGate">
+    <div class="gate-card">
+      <h1>Geliştirici Playtest Paneli</h1>
+      <p>Pınar &amp; Eros playtest değerlendirme sonuçlarını görmek için ekip erişim kodunu girin.</p>
+      <div class="gate-error" id="pinError">Hatalı erişim kodu. Tekrar deneyin.</div>
+      <form onsubmit="unlockPanel(event)">
+        <input type="password" id="pinInput" placeholder="Erişim kodu (Varsayılan: pinar2026)" autofocus>
+        <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;padding:10px;">Panele Giriş Yap</button>
+      </form>
+      <div style="margin-top:14px;text-align:center;">
+        <a href="index.html" style="font-size:12px;">← Mağaza Sayfasına Dön</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" style="display:none;padding-bottom:60px;">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-title">
+          <span class="brand-badge">STEAMWORKS // PLAYTEST</span>
+          <h1>Pınar &amp; Eros — Geliştirici Veri Paneli</h1>
+        </div>
+        <div class="top-actions">
+          <a href="index.html" class="btn btn-blue">← Mağaza Sayfası</a>
+          <button class="btn btn-blue" onclick="loadData()">↻ Yenile</button>
+          <button class="btn btn-green" onclick="exportCSV()">⬇ CSV İndir (Excel)</button>
+          <button class="btn btn-blue" onclick="exportJSON()">{ } JSON İndir</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="status-bar">
+        <div class="status-pill" id="connStatus">
+          <span class="dot amber"></span> Kontrol ediliyor...
+        </div>
+        <div style="font-size:12px;color:var(--muted);" id="connHint"></div>
+      </div>
+
+      <!-- KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Toplam Playtest</div>
+          <div class="kpi-val blue" id="kpiTotal">0</div>
+          <div class="kpi-sub">Kayıtlı form</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Önerilme Oranı</div>
+          <div class="kpi-val" id="kpiRec">—</div>
+          <div class="kpi-sub" id="kpiRecSub">0 olumlu / 0 olumsuz</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Genel Eğlence</div>
+          <div class="kpi-val gold" id="kpiFun">—</div>
+          <div class="kpi-sub">5 üzerinden ort.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Görsel &amp; Piksel</div>
+          <div class="kpi-val gold" id="kpiArt">—</div>
+          <div class="kpi-sub">5 üzerinden ort.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Hikâye &amp; Mizah</div>
+          <div class="kpi-val gold" id="kpiStory">—</div>
+          <div class="kpi-sub">5 üzerinden ort.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Oynanış Dengesi</div>
+          <div class="kpi-val gold" id="kpiGameplay">—</div>
+          <div class="kpi-sub" id="kpiTopMech">Favori: —</div>
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="filter-btn active" onclick="setFilter('all', this)">Tümü</button>
+          <button class="filter-btn" onclick="setFilter('yes', this)">👍 Önerilenler</button>
+          <button class="filter-btn" onclick="setFilter('no', this)">👎 Önerilmeyenler</button>
+        </div>
+        <input type="text" class="search-input" id="searchBox" placeholder="Kullanıcı adı, yorum veya bug ara..." oninput="renderList()">
+      </div>
+
+      <!-- RESPONSES -->
+      <div id="responsesContainer"></div>
+    </main>
+  </div>
+
+<script>
+  // ===== AYARLAR (index.html ile aynı Supabase bilgilerini buraya da girin) =====
+  const TEAM_PIN = "pinar2026";
+  const SUPABASE_URL = "https://rkdtfyrwbdoomcxiwtwo.supabase.co/rest/v1/";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJrZHRmeXJ3YmRvb21jeGl3dHdvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MDI2MzUsImV4cCI6MjExMjk3ODYzNX0.7PcHuGBroBgwOCQnRYvucDycixMAB7AhxmDz6Rzhnx0";
+  const SUPABASE_TABLE = "playtest_reviews";
+  const LOCAL_STORAGE_KEY = "pinar_eros_playtest_reviews_v1";
+
+  let allRows = [];
+  let activeFilter = 'all';
+
+  function hasSupabase() {
+    return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_URL.startsWith("http"));
+  }
+
+  function unlockPanel(e) {
+    e.preventDefault();
+    const val = document.getElementById('pinInput').value.trim();
+    if (val === TEAM_PIN) {
+      sessionStorage.setItem('pinar_admin_ok', '1');
+      showDashboard();
+    } else {
+      document.getElementById('pinError').style.display = 'block';
+    }
+  }
+
+  function showDashboard() {
+    document.getElementById('pinGate').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    loadData();
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function avg(rows, key) {
+    if (!rows.length) return '—';
+    const valid = rows.map(r => Number(r[key])).filter(n => !isNaN(n) && n > 0);
+    if (!valid.length) return '—';
+    return (valid.reduce((a, b) => a + b, 0) / valid.length).toFixed(1);
+  }
+
+  function updateKPIs(rows) {
+    document.getElementById('kpiTotal').textContent = rows.length;
+    const pos = rows.filter(r => r.recommended !== false).length;
+    const neg = rows.length - pos;
+    document.getElementById('kpiRec').textContent = rows.length ? '%' + Math.round((pos / rows.length) * 100) : '—';
+    document.getElementById('kpiRecSub').textContent = `${pos} olumlu / ${neg} olumsuz`;
+    document.getElementById('kpiFun').textContent = avg(rows, 'rating_fun');
+    document.getElementById('kpiArt').textContent = avg(rows, 'rating_art');
+    document.getElementById('kpiStory').textContent = avg(rows, 'rating_story');
+    document.getElementById('kpiGameplay').textContent = avg(rows, 'rating_gameplay');
+
+    const freq = {};
+    rows.forEach(r => {
+      if (r.favorite_mechanic) freq[r.favorite_mechanic] = (freq[r.favorite_mechanic] || 0) + 1;
+    });
+    const top = Object.entries(freq).sort((a, b) => b[1] - a[1])[0];
+    document.getElementById('kpiTopMech').textContent = top ? `Favori: ${top[0]} (${top[1]})` : 'Favori: —';
+  }
+
+  function setFilter(mode, btn) {
+    activeFilter = mode;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderList();
+  }
+
+  function renderList() {
+    const q = (document.getElementById('searchBox').value || '').toLowerCase().trim();
+    const filtered = allRows.filter(r => {
+      if (activeFilter === 'yes' && r.recommended === false) return false;
+      if (activeFilter === 'no' && r.recommended !== false) return false;
+      if (q) {
+        const blob = `${r.username} ${r.review_text} ${r.favorite_mechanic} ${r.difficulty_feedback} ${r.bug_or_suggestion}`.toLowerCase();
+        if (!blob.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const container = document.getElementById('responsesContainer');
+    if (!filtered.length) {
+      container.innerHTML = '<div class="empty-state">Gösterilecek playtest kaydı bulunamadı.</div>';
+      return;
+    }
+
+    container.innerHTML = filtered.map(r => {
+      const isRec = r.recommended !== false;
+      const dt = r.created_at ? new Date(r.created_at).toLocaleString('tr-TR') : '';
+      return `
+        <div class="resp-card">
+          <div class="resp-top">
+            <div class="resp-user">
+              <span class="resp-name">${escapeHtml(r.username)}</span>
+              <span class="badge-rec ${isRec ? 'yes' : 'no'}">${isRec ? '👍 Önerilen' : '👎 Önerilmiyor'}</span>
+              <span class="resp-meta">⏱ ${escapeHtml(r.playtime || '—')} · 📅 ${dt}</span>
+            </div>
+            <button class="btn btn-danger" onclick="deleteEntry('${escapeHtml(r.id)}')">Sil</button>
+          </div>
+
+          <div class="resp-review-box">
+            <div style="font-size:10.5px;text-transform:uppercase;color:#66c0f4;margin-bottom:4px;">Mağaza İncelemesi (Herkese Açık)</div>
+            ${escapeHtml(r.review_text).replace(/\n/g, '<br>')}
+          </div>
+
+          <div class="metrics-row">
+            <span class="metric-chip">Eğlence: <strong>${r.rating_fun || '—'}/5</strong></span>
+            <span class="metric-chip">Görsel: <strong>${r.rating_art || '—'}/5</strong></span>
+            <span class="metric-chip">Hikâye: <strong>${r.rating_story || '—'}/5</strong></span>
+            <span class="metric-chip">Oynanış: <strong>${r.rating_gameplay || '—'}/5</strong></span>
+            <span class="metric-chip">Favori Mekanik: <strong style="color:#66c0f4;">${escapeHtml(r.favorite_mechanic || '—')}</strong></span>
+          </div>
+
+          <div class="qa-grid">
+            <div class="qa-box">
+              <div class="qa-title">Zorlanılan / Takılınan Yerler</div>
+              <div class="qa-text">${r.difficulty_feedback ? escapeHtml(r.difficulty_feedback) : '<span style="color:#6d7882;">Yanıt girilmedi</span>'}</div>
+            </div>
+            <div class="qa-box">
+              <div class="qa-title">Bug Bildirimi &amp; İyileştirme Önerisi</div>
+              <div class="qa-text">${r.bug_or_suggestion ? escapeHtml(r.bug_or_suggestion) : '<span style="color:#6d7882;">Yanıt girilmedi</span>'}</div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  async function loadData() {
+    const statusEl = document.getElementById('connStatus');
+    const hintEl = document.getElementById('connHint');
+
+    if (hasSupabase()) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=created_at.desc`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+        if (res.ok) {
+          allRows = await res.json();
+          statusEl.innerHTML = '<span class="dot green"></span> Supabase Canlı Veritabanı Bağlı';
+          hintEl.textContent = 'Tüm playtest kullanıcılarının farklı cihazlardan gönderdiği yanıtlar anlık listeleniyor.';
+          updateKPIs(allRows);
+          renderList();
+          return;
+        }
+      } catch (err) {
+        console.warn('Supabase bağlantı hatası:', err);
+      }
+    }
+
+    try {
+      allRows = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+    } catch {
+      allRows = [];
+    }
+    statusEl.innerHTML = '<span class="dot amber"></span> Yerel Tarayıcı Modu (localStorage)';
+    hintEl.textContent = 'Farklı cihazlardan ortak playtest toplamak için index.html ve admin.html içine Supabase URL & Anon Key ekleyin.';
+    updateKPIs(allRows);
+    renderList();
+  }
+
+  async function deleteEntry(id) {
+    if (!confirm('Bu playtest kaydını silmek istediğine emin misin?')) return;
+    if (hasSupabase() && !String(id).startsWith('loc_')) {
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+      } catch (e) {
+        console.warn(e);
+      }
+    } else {
+      const arr = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]').filter(x => String(x.id) !== String(id));
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(arr));
+    }
+    loadData();
+  }
+
+  function exportCSV() {
+    if (!allRows.length) { alert('Dışa aktarılacak kayıt yok.'); return; }
+    const cols = [
+      'created_at', 'username', 'recommended', 'playtime', 'review_text',
+      'rating_fun', 'rating_art', 'rating_story', 'rating_gameplay',
+      'favorite_mechanic', 'difficulty_feedback', 'bug_or_suggestion'
+    ];
+    const headers = [
+      'Tarih', 'Kullanıcı Adı', 'Önerilen', 'Oynama Süresi', 'İnceleme Metni',
+      'Eğlence (1-5)', 'Görsel (1-5)', 'Hikâye (1-5)', 'Oynanış (1-5)',
+      'Favori Mekanik', 'Zorlanılan Yerler', 'Bug / Öneri'
+    ];
+    const csvCell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const lines = [headers.map(csvCell).join(',')];
+    allRows.forEach(r => lines.push(cols.map(c => csvCell(r[c])).join(',')));
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    downloadBlob(blob, 'pinar_eros_playtest_verileri.csv');
+  }
+
+  function exportJSON() {
+    if (!allRows.length) { alert('Dışa aktarılacak kayıt yok.'); return; }
+    const blob = new Blob([JSON.stringify(allRows, null, 2)], { type: 'application/json;charset=utf-8;' });
+    downloadBlob(blob, 'pinar_eros_playtest_verileri.json');
+  }
+
+  function downloadBlob(blob, filename) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  if (sessionStorage.getItem('pinar_admin_ok') === '1') {
+    showDashboard();
+  }
+</script>
+</body>
+</html>
