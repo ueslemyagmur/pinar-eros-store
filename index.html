@@ -1306,6 +1306,22 @@
     .store-nav-links a { height: auto; min-height: 36px; padding: 0 10px; }
   }
 
+  /* ===== BENZER ÜRÜNLER (More Like This) ===== */
+  .similar-section { margin-bottom: 30px; }
+  .similar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .similar-card { display: flex; flex-direction: column; min-width: 0; background: #16202d; box-shadow: 0 0 5px rgba(0,0,0,0.4); transition: background 0.15s; }
+  .similar-card:hover { background: #2a475e; }
+  .similar-capsule { display: block; position: relative; aspect-ratio: 460 / 215; background: #0e1620; }
+  .similar-capsule img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .similar-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 4px; text-align: center; font-size: 11px; color: #c7d5e0; }
+  .similar-info { display: flex; flex-direction: column; flex: 1; gap: 3px; padding: 7px 8px 8px; }
+  .similar-title { color: #c7d5e0; font-size: 12px; font-weight: 600; line-height: 1.3; }
+  .similar-tags { color: #7a8d9b; font-size: 11px; line-height: 1.3; }
+  .similar-price { margin-top: auto; align-self: flex-end; background: #000; color: #c7d5e0; font-size: 12px; padding: 2px 7px; }
+  @media (max-width: 640px) {
+    .similar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
 </style>
 </head>
 <body>
@@ -1415,16 +1431,16 @@
               <img src="media/shot-01-gossip.webp" alt="Dedikoducu kızlar">
             </div>
             <div class="thumb-item" onclick="selectSlide(2)">
-              <img src="media/shot-02-fountain.webp" alt="Çeşme başında Pınar">
-            </div>
-            <div class="thumb-item" onclick="selectSlide(3)">
               <img src="media/shot-03-eros-dialogue.webp" alt="Eros ile yüzleşme diyaloğu">
             </div>
+            <div class="thumb-item" onclick="selectSlide(3)">
+              <img src="media/shot-02-fountain.webp" alt="Çeşme başında Pınar">
+            </div>
             <div class="thumb-item" onclick="selectSlide(4)">
-              <img src="media/shot-04-ask-doktoru.webp" alt="Aşk Doktoru sesli mesajları">
+              <img src="media/shot-05-rope-pull.webp" alt="Halat çekme düellosu">
             </div>
             <div class="thumb-item" onclick="selectSlide(5)">
-              <img src="media/shot-05-rope-pull.webp" alt="Halat çekme düellosu">
+              <img src="media/shot-04-ask-doktoru.webp" alt="Aşk Doktoru sesli mesajları">
             </div>
           </div>
 
@@ -1477,7 +1493,7 @@
             <span class="tag" onclick="showToast('Etiket: Komedi')">Komedi</span>
             <span class="tag" onclick="showToast('Etiket: Flört Simülatörü')">Flört Simülatörü</span>
             <span class="tag" onclick="showToast('Etiket: Ritim')">Ritim</span>
-            <span class="tag" onclick="showToast('Etiket: Çoklu Sonlar')">Çoklu Sonlar</span>
+            <span class="tag" onclick="showToast('Etiket: Birden Fazla Son')">Birden Fazla Son</span>
             <span class="tag" onclick="showToast('Etiket eklemek için giriş yapın')">+</span>
           </div>
         </aside>
@@ -1511,7 +1527,7 @@
           <div class="buy-card">
             <div class="buy-card-top">
               <div>
-                <h2>Pınar &amp; Eros Oyna</h2>
+                <h2>Pınar &amp; Eros Demo Oyna</h2>
                 <div class="buy-card-sub">Ücretsiz Oynanabilir Demo · Windows</div>
               </div>
               <div class="win-icon" title="Windows">
@@ -1526,21 +1542,28 @@
             </div>
           </div>
 
+          <!-- Priced Purchase Box (not on sale yet: the button only shows a notice) -->
+          <div class="buy-card">
+            <div class="buy-card-top">
+              <div>
+                <h2>Pınar &amp; Eros Satın Al</h2>
+                <div class="buy-card-sub">Çok Yakında · Windows</div>
+              </div>
+              <div class="win-icon" title="Windows">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 5.5L10.5 4.4V11.6H3V5.5ZM11.5 4.25L21 2.9V11.6H11.5V4.25ZM3 12.6H10.5V19.75L3 18.65V12.6ZM11.5 12.6H21V21.1L11.5 19.75V12.6Z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="buy-action-box">
+              <span class="price-tag">$3.99 USD</span>
+              <button type="button" class="btn-green" style="font-family: inherit;" onclick="showToast('Yakında Steam\'de! Şimdilik ücretsiz demoyu oynayabilirsin.')">Sepete Ekle</button>
+            </div>
+          </div>
+
           <!-- ABOUT THIS GAME -->
           <section id="hakkinda" class="about-content">
             <h2 class="section-heading">BU OYUN HAKKINDA</h2>
-
-            <div class="steam-gif-box">
-              <img
-                src="media/gif-bubble-catch.webp"
-                data-anim="media/gif-bubble-catch.webp"
-                data-static="media/gif-bubble-catch-poster.webp"
-                loading="lazy" width="640" height="360"
-                alt="Pınar yukarıdan düşen dedikodu balonlarından doğru cümleleri yakalıyor"
-              >
-              <button type="button" class="gif-pause-btn" onclick="toggleGif(this)">⏸ Animasyonu duraklat</button>
-            </div>
-            <div class="gif-caption">"Genç kızlar kocan hakkında konuşuyor..."</div>
 
             <h3 class="desc-big-header">HİKÂYE <span>// OLİMPOS'TA İHANET</span></h3>
             <p class="about-lead">Her şey ablandan gelen tek bir mesajla başladı.</p>
@@ -1660,6 +1683,57 @@
                   <li><strong>Depolama:</strong> 500 MB kullanılabilir alan</li>
                 </ul>
               </div>
+            </div>
+          </section>
+
+          <!-- MORE LIKE THIS -->
+          <section id="benzer" class="similar-section">
+            <h2 class="section-heading">BENZER ÜRÜNLER</h2>
+            <div class="similar-grid">
+              <a class="similar-card" href="https://store.steampowered.com/app/743450/Monster_Prom/" target="_blank" rel="noopener noreferrer">
+                <span class="similar-capsule">
+                  <span class="similar-fallback">Monster Prom</span>
+                  <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/743450/header.jpg" alt="Monster Prom kapak görseli" width="460" height="215" loading="lazy" onerror="this.remove()">
+                </span>
+                <span class="similar-info">
+                  <span class="similar-title">Monster Prom</span>
+                  <span class="similar-tags">Flört · Komedi</span>
+                  <span class="similar-price">$11.99</span>
+                </span>
+              </a>
+              <a class="similar-card" href="https://store.steampowered.com/app/1920780/Stray_Gods_The_Roleplaying_Musical/" target="_blank" rel="noopener noreferrer">
+                <span class="similar-capsule">
+                  <span class="similar-fallback">Stray Gods: The Roleplaying Musical</span>
+                  <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1920780/header.jpg" alt="Stray Gods: The Roleplaying Musical kapak görseli" width="460" height="215" loading="lazy" onerror="this.remove()">
+                </span>
+                <span class="similar-info">
+                  <span class="similar-title">Stray Gods: The Roleplaying Musical</span>
+                  <span class="similar-tags">Yunan Tanrıları · Romantik</span>
+                  <span class="similar-price">$29.99</span>
+                </span>
+              </a>
+              <a class="similar-card" href="https://store.steampowered.com/app/774181/Rhythm_Doctor/" target="_blank" rel="noopener noreferrer">
+                <span class="similar-capsule">
+                  <span class="similar-fallback">Rhythm Doctor</span>
+                  <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774181/header.jpg" alt="Rhythm Doctor kapak görseli" width="460" height="215" loading="lazy" onerror="this.remove()">
+                </span>
+                <span class="similar-info">
+                  <span class="similar-title">Rhythm Doctor</span>
+                  <span class="similar-tags">Ritim · Piksel Grafik</span>
+                  <span class="similar-price">$19.99</span>
+                </span>
+              </a>
+              <a class="similar-card" href="https://store.steampowered.com/app/914800/Coffee_Talk/" target="_blank" rel="noopener noreferrer">
+                <span class="similar-capsule">
+                  <span class="similar-fallback">Coffee Talk</span>
+                  <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/914800/header.jpg" alt="Coffee Talk kapak görseli" width="460" height="215" loading="lazy" onerror="this.remove()">
+                </span>
+                <span class="similar-info">
+                  <span class="similar-title">Coffee Talk</span>
+                  <span class="similar-tags">Hikâye · Piksel Grafik</span>
+                  <span class="similar-price">$12.99</span>
+                </span>
+              </a>
             </div>
           </section>
 
@@ -1919,7 +1993,7 @@
   <div class="toast" id="toast"></div>
 
 <script>
-  const slides = [{"type": "video", "src": "trailer.mp4", "poster": "media/trailer-poster.webp", "caption": "Resmi Fragman — Pınar & Eros"}, {"type": "image", "src": "media/shot-01-gossip.webp", "caption": "Dedikoducu kızlar Pınar'ın kocası hakkında konuşuyor"}, {"type": "image", "src": "media/shot-02-fountain.webp", "caption": "Çeşmeye varış — yüzleşme vakti"}, {"type": "image", "src": "media/shot-03-eros-dialogue.webp", "caption": "Aşk Doktoru'ndan sesli mesajlar"}, {"type": "image", "src": "media/shot-04-ask-doktoru.webp", "caption": "Eros ile yüzleşme diyaloğu ve dallanan cevap seçenekleri"}, {"type": "image", "src": "media/shot-05-rope-pull.webp", "caption": "Pınar vs. Eros halat çekme düellosu"}];
+  const slides = [{"type": "video", "src": "trailer.mp4", "poster": "media/trailer-poster.webp", "caption": "Resmi Fragman — Pınar & Eros"}, {"type": "image", "src": "media/shot-01-gossip.webp", "caption": "Dedikoducu kızlar Pınar'ın kocası hakkında konuşuyor"}, {"type": "image", "src": "media/shot-03-eros-dialogue.webp", "caption": "Eros ile yüzleşme diyaloğu ve dallanan cevap seçenekleri"}, {"type": "image", "src": "media/shot-02-fountain.webp", "caption": "Çeşmeye varış — yüzleşme vakti"}, {"type": "image", "src": "media/shot-05-rope-pull.webp", "caption": "Pınar vs. Eros halat çekme düellosu"}, {"type": "image", "src": "media/shot-04-ask-doktoru.webp", "caption": "Aşk Doktoru'ndan sesli mesajlar"}];
   let currentSlide = 0;
 
   // ===== SUPABASE YAPILANDIRMASI (Tüm cihazlardan ortak kayıt için doldurun) =====
