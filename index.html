@@ -331,14 +331,19 @@
   .stage-arrow.next { right: 0; }
 
   /* Thumbnails */
+  .media-col { min-width: 0; }
   .thumb-strip {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    display: flex;
     gap: 5px;
     padding: 8px 4px 6px;
     position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
+  .thumb-strip::-webkit-scrollbar { display: none; }
   .thumb-item {
+    flex: 0 0 116px;
     position: relative;
     height: 66px;
     background: #000;
@@ -401,7 +406,7 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 16.6667%;
+    width: 100%;
     height: 18px;
     background: rgba(35, 60, 81, 0.9);
     border-radius: 2px;
@@ -609,6 +614,22 @@
     margin-bottom: 34px;
   }
   .about-content p { margin-bottom: 14px; }
+
+  /* AI Generated Content Disclosure */
+  .ai-disclosure {
+    color: #acb2b8;
+    font-size: 14px;
+    line-height: 1.62;
+    margin-bottom: 34px;
+  }
+  .ai-disclosure p { margin-bottom: 10px; }
+  .ai-disclosure blockquote {
+    margin: 0;
+    padding-left: 14px;
+    border-left: 3px solid #3a6e8c;
+    color: #8f98a0;
+    font-style: italic;
+  }
   .about-lead {
     color: #ffffff;
     font-size: 15px;
@@ -1416,7 +1437,7 @@
                 Fragmanın otomatik oynaması için <code>trailer.mp4</code> dosyasını <code>index.html</code> ile aynı klasöre / GitHub reposuna ekleyin.
               </span>
             </div>
-            <img id="mainPreviewImg" src="media/shot-01-gossip.webp" alt="Pınar &amp; Eros oyun içi ekran görüntüsü" style="display:none;">
+            <img id="mainPreviewImg" src="media/shot-06-tinder.webp" alt="Tinder'da Dionysos profil kartı" style="display:none;">
             <button type="button" class="stage-arrow prev" onclick="event.stopPropagation(); stepSlide(-1)" aria-label="Önceki">&#10094;</button>
             <button type="button" class="stage-arrow next" onclick="event.stopPropagation(); stepSlide(1)" aria-label="Sonraki">&#10095;</button>
             <div class="stage-fullscreen-badge" id="stageFullscreenBadge" style="display:none;">⛶ Tam Ekran</div>
@@ -1427,20 +1448,32 @@
               <img src="media/trailer-poster.webp" alt="Fragman">
               <div class="thumb-play-badge"><span>▶</span></div>
             </div>
-            <div class="thumb-item" onclick="selectSlide(1)">
-              <img src="media/shot-01-gossip.webp" alt="Dedikoducu kızlar">
+            <div class="thumb-item" onclick="selectSlide(1)" title="Mitolojik Tinder — Dionysos'un profil kartı">
+              <img src="media/shot-06-tinder.webp" alt="Tinder'da Dionysos profil kartı">
             </div>
-            <div class="thumb-item" onclick="selectSlide(2)">
-              <img src="media/shot-03-eros-dialogue.webp" alt="Eros ile yüzleşme diyaloğu">
+            <div class="thumb-item" onclick="selectSlide(2)" title="Taş-Kağıt-Makas finali — Pınar 1, Eros 0">
+              <img src="media/shot-10-rps.webp" alt="Pınar ve Eros taş-kağıt-makas düellosunda">
             </div>
-            <div class="thumb-item" onclick="selectSlide(3)">
-              <img src="media/shot-02-fountain.webp" alt="Çeşme başında Pınar">
+            <div class="thumb-item" onclick="selectSlide(3)" title="Düşen konuşma balonlarından doğruları yakala">
+              <img src="media/shot-08-bubbles.webp" alt="Pınar düşen konuşma balonlarının altında">
             </div>
-            <div class="thumb-item" onclick="selectSlide(4)">
+            <div class="thumb-item" onclick="selectSlide(4)" title="Ritim kavgası — okları tam zamanında yakala">
+              <img src="media/shot-07-rhythm.webp" alt="Ritim çubuğu ve toz bulutu içinde çizgi film kavgası">
+            </div>
+            <div class="thumb-item" onclick="selectSlide(5)" title="Pınar vs. Eros halat çekme düellosu">
               <img src="media/shot-05-rope-pull.webp" alt="Halat çekme düellosu">
             </div>
-            <div class="thumb-item" onclick="selectSlide(5)">
+            <div class="thumb-item" onclick="selectSlide(6)" title="Çeşmeye varış — yüzleşme vakti">
+              <img src="media/shot-02-fountain.webp" alt="Çeşme başında Pınar">
+            </div>
+            <div class="thumb-item" onclick="selectSlide(7)" title="Eros ile yüzleşme diyaloğu ve dallanan cevap seçenekleri">
+              <img src="media/shot-03-eros-dialogue.webp" alt="Eros ile yüzleşme diyaloğu">
+            </div>
+            <div class="thumb-item" onclick="selectSlide(8)" title="Aşk Doktoru'ndan sesli mesajlar">
               <img src="media/shot-04-ask-doktoru.webp" alt="Aşk Doktoru sesli mesajları">
+            </div>
+            <div class="thumb-item" onclick="selectSlide(9)" title="Şarap düellosu — Boşluk tuşuna art arda bas">
+              <img src="media/shot-09-wine.webp" alt="Pınar ve Eros şarap içme yarışında">
             </div>
           </div>
 
@@ -1649,12 +1682,19 @@
 
             <h3 class="desc-big-header">ÖNE ÇIKAN ÖZELLİKLER</h3>
             <ul class="feature-list">
-              <li><strong>Özgün Piksel Sanat Dünyası:</strong> Gün batımı renk paleti, el yapımı karakter portreleri ve Olimpos atmosferi</li>
+              <li><strong>Özgün Piksel Sanat Dünyası:</strong> Gün batımı renk paleti, piksel sanat tarzında karakter portreleri ve Olimpos atmosferi</li>
               <li><strong>Türler Arası Akıcı Oynanış:</strong> Görsel roman diyalogları, mitolojik Tinder, ritim oyunu ve zamanlama düelloları tek hikâyede</li>
               <li><strong>Keskin Mizah &amp; Hızlı Tempo:</strong> Tek oturuşta bitirilebilen, temposu hiç düşmeyen kısa bağımsız deneyim</li>
               <li><strong>Dallanan Diyaloglar &amp; 3 Farklı Son:</strong> Eros'u affedecek misin, yoksa Olimpos'u başına mı yıkacaksın?</li>
               <li><strong>Türkçe &amp; İngilizce Dil Desteği:</strong> Tam klavye ve fare kontrolüyle erişilebilir arayüz</li>
             </ul>
+          </section>
+
+          <!-- AI GENERATED CONTENT DISCLOSURE -->
+          <section id="yapay-zeka" class="ai-disclosure">
+            <h2 class="section-heading">YAPAY ZEKÂ İÇERİK AÇIKLAMASI</h2>
+            <p>Geliştiriciler oyunlarının yapay zekâ içeriğini nasıl kullandığını şöyle açıklıyor:</p>
+            <blockquote>Oyun içi bazı 2D görseller, arka planlar ve mağaza sayfası tanıtım görselleri (kapsül görseli dâhil) geliştirme sürecinde üretken yapay zekâ araçlarından yararlanılarak oluşturulmuş; ardından geliştirici ekip tarafından oyunun piksel sanat tarzına uygun şekilde düzenlenip son hâline getirilmiştir. Oyun içi çalışma zamanında (canlı) yapay zekâ ile içerik üretimi bulunmamaktadır.</blockquote>
           </section>
 
           <!-- SYSTEM REQUIREMENTS -->
@@ -1993,7 +2033,7 @@
   <div class="toast" id="toast"></div>
 
 <script>
-  const slides = [{"type": "video", "src": "trailer.mp4", "poster": "media/trailer-poster.webp", "caption": "Resmi Fragman — Pınar & Eros"}, {"type": "image", "src": "media/shot-01-gossip.webp", "caption": "Dedikoducu kızlar Pınar'ın kocası hakkında konuşuyor"}, {"type": "image", "src": "media/shot-03-eros-dialogue.webp", "caption": "Eros ile yüzleşme diyaloğu ve dallanan cevap seçenekleri"}, {"type": "image", "src": "media/shot-02-fountain.webp", "caption": "Çeşmeye varış — yüzleşme vakti"}, {"type": "image", "src": "media/shot-05-rope-pull.webp", "caption": "Pınar vs. Eros halat çekme düellosu"}, {"type": "image", "src": "media/shot-04-ask-doktoru.webp", "caption": "Aşk Doktoru'ndan sesli mesajlar"}];
+  const slides = [{"type": "video", "src": "trailer.mp4", "poster": "media/trailer-poster.webp", "caption": "Resmi Fragman — Pınar & Eros"}, {"type": "image", "src": "media/shot-06-tinder.webp", "caption": "Mitolojik Tinder — Dionysos'un profil kartı", "alt": "Tinder'da Dionysos profil kartı"}, {"type": "image", "src": "media/shot-10-rps.webp", "caption": "Taş-Kağıt-Makas finali — Pınar 1, Eros 0", "alt": "Pınar ve Eros taş-kağıt-makas düellosunda"}, {"type": "image", "src": "media/shot-08-bubbles.webp", "caption": "Düşen konuşma balonlarından doğruları yakala", "alt": "Pınar düşen konuşma balonlarının altında"}, {"type": "image", "src": "media/shot-07-rhythm.webp", "caption": "Ritim kavgası — okları tam zamanında yakala", "alt": "Ritim çubuğu ve toz bulutu içinde çizgi film kavgası"}, {"type": "image", "src": "media/shot-05-rope-pull.webp", "caption": "Pınar vs. Eros halat çekme düellosu", "alt": "Halat çekme düellosu"}, {"type": "image", "src": "media/shot-02-fountain.webp", "caption": "Çeşmeye varış — yüzleşme vakti", "alt": "Çeşme başında Pınar"}, {"type": "image", "src": "media/shot-03-eros-dialogue.webp", "caption": "Eros ile yüzleşme diyaloğu ve dallanan cevap seçenekleri", "alt": "Eros ile yüzleşme diyaloğu"}, {"type": "image", "src": "media/shot-04-ask-doktoru.webp", "caption": "Aşk Doktoru'ndan sesli mesajlar", "alt": "Aşk Doktoru sesli mesajları"}, {"type": "image", "src": "media/shot-09-wine.webp", "caption": "Şarap düellosu — Boşluk tuşuna art arda bas", "alt": "Pınar ve Eros şarap içme yarışında"}];
   let currentSlide = 0;
 
   // ===== SUPABASE YAPILANDIRMASI (Tüm cihazlardan ortak kayıt için doldurun) =====
@@ -2037,6 +2077,7 @@
       img.style.opacity = '0.35';
       setTimeout(() => {
         img.src = item.src;
+        img.alt = item.alt;
         img.style.opacity = '1';
       }, 80);
     }
@@ -2044,17 +2085,39 @@
     document.querySelectorAll('.thumb-item').forEach((el, i) => {
       el.classList.toggle('active', i === currentSlide);
     });
-    document.getElementById('sliderThumb').style.left = (currentSlide * (100 / slides.length)) + '%';
+    revealActiveThumb();
 
     if (document.getElementById('lightbox').classList.contains('open')) {
       if (item.type === 'video') {
         closeLightbox();
       } else {
-        document.getElementById('lightboxImg').src = item.src;
+        document.getElementById('lightboxImg').src = item.src; document.getElementById('lightboxImg').alt = item.alt;
         document.getElementById('lightboxCaption').textContent = currentSlide + ' / ' + (slides.length - 1);
       }
     }
   }
+
+  // Scroll only the thumbnail strip (never the page) so the selected thumbnail stays visible
+  function revealActiveThumb() {
+    const strip = document.getElementById('thumbStrip');
+    const thumb = strip.querySelectorAll('.thumb-item')[currentSlide];
+    const left = thumb.offsetLeft;
+    if (left < strip.scrollLeft || left + thumb.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollTo({ left: left - (strip.clientWidth - thumb.offsetWidth) / 2, behavior: 'smooth' });
+    }
+  }
+
+  // The bar under the thumbnails mirrors the strip's scroll position
+  function syncSlider() {
+    const strip = document.getElementById('thumbStrip');
+    const bar = document.getElementById('sliderThumb');
+    bar.style.width = (strip.clientWidth / strip.scrollWidth * 100) + '%';
+    bar.style.left = (strip.scrollLeft / strip.scrollWidth * 100) + '%';
+  }
+  document.getElementById('thumbStrip').addEventListener('scroll', syncSlider, { passive: true });
+  window.addEventListener('resize', syncSlider);
+  window.addEventListener('load', syncSlider);
+  syncSlider();
 
   function stepSlide(delta) {
     selectSlide(currentSlide + delta);
@@ -2077,7 +2140,7 @@
   function openLightbox() {
     const item = slides[currentSlide];
     if (item.type !== 'image') return;
-    document.getElementById('lightboxImg').src = item.src;
+    document.getElementById('lightboxImg').src = item.src; document.getElementById('lightboxImg').alt = item.alt;
     document.getElementById('lightboxCaption').textContent = currentSlide + ' / ' + (slides.length - 1);
     document.getElementById('lightbox').classList.add('open');
   }
